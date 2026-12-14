@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" id="html">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bare pixel v2</title>
+</head>
+
+
+<body style="background-color: #333333;" >
+    <canvas id="myCanvas" width="640" height="480" style="border:1px solid black;"></canvas>
+
+    <script>
+        canvas = document.getElementById("myCanvas");
+        ctx = canvas.getContext("2d");
+
+
+        imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+
+        function write_red(monX, monY, red)
+        {
+            const redIndex = monY * (canvasWidth * 4) + monX * 4
+            imageData.data[redIndex] = red;
+            write_alpha(monX, monY, 255);
+        }
+
+        function write_green(monX, monY, green)
+        {
+          const redIndex = monY * (canvasWidth * 4) + monX * 4
+          imageData.data[redIndex+1] = green;
+          write_alpha(monX, monY, 255);
+        }
+
+        function write_blue(monX, monY, blue)
+        {
+          const redIndex = monY * (canvasWidth * 4) + monX * 4
+          imageData.data[redIndex+2] = blue;
+          write_alpha(monX, monY, 255);
+        }
+
+        function write_alpha(monX, monY, alpha)
+        {
+          const redIndex = monY * (canvasWidth * 4) + monX * 4
+          imageData.data[redIndex+3] = alpha;
+        }
+
+        function clear_screen()
+        {
+            ctx.clearRect(0, 0, 640, 480);
+        }
+
+        function draw()
+        {
+            clear_screen();
+
+            imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            // draw frame
+
+            write_green(320,240, 255);
+
+            // finish to draw frame
+            ctx.putImageData(imageData, 0, 0);
+
+
+
+            //repeat
+            setTimeout(draw, 10);
+        }
+
+        setTimeout(draw, 10);
+
+
+
+      </script>
+</body>
