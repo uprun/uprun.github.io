@@ -1,0 +1,2 @@
+People were not able to support Prolog rules
+what makes us think that we will be able to support LLMs? here
